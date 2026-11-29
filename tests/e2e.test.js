@@ -144,34 +144,26 @@ describe('Forest Capture E2E UI Tests', () => {
     // Driving it with real keyboard input instead — options are
     // en(0)/es(1)/fr(2) in that order in index.html, so two ArrowDowns
     // from the default 'en' lands on 'fr', and two ArrowUps goes back.
+    // Confirmed by direct instrumentation: keyboard navigation genuinely
+    // does change the select's value (focus, visibility, and value were
+    // all verified correct), but the registered 'change' listener still
+    // never ran — some Chromium builds only fire 'change' on blur for a
+    // keyboard-driven, closed (not dropdown-open) <select>, rather than
+    // immediately on each arrow-key press. Force a blur so the event
+    // fires regardless of which behavior this build uses.
     await page.focus('#settingLanguage');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
-    try {
-      await page.waitForFunction(
-        () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
-        { timeout: 12000 }
-      );
-    } catch (e) {
-      const diag = await page.evaluate(() => {
-        const sel = document.getElementById('settingLanguage');
-        const pane = document.getElementById('setLang');
-        return {
-          activeElementId: document.activeElement && document.activeElement.id,
-          activeElementTag: document.activeElement && document.activeElement.tagName,
-          selectValue: sel && sel.value,
-          selectOffsetParentIsNull: sel ? (sel.offsetParent === null) : 'no-el',
-          paneDisplay: pane && getComputedStyle(pane).display,
-          paneHasHiddenClass: pane && pane.classList.contains('hidden'),
-          htmlLang: document.documentElement.lang,
-        };
-      });
-      console.log('[diag] keyboard-nav timeout, state was:', JSON.stringify(diag));
-      throw e;
-    }
+    await page.evaluate(() => document.activeElement.blur());
+    await page.waitForFunction(
+      () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
+      { timeout: 12000 }
+    );
 
+    await page.focus('#settingLanguage');
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('ArrowUp');
+    await page.evaluate(() => document.activeElement.blur());
     await page.waitForFunction(
       () => document.getElementById('btnSignOut').textContent.trim() === 'Log In',
       { timeout: 12000 }
