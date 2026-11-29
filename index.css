@@ -300,6 +300,11 @@ input,select,textarea,button{font-family:'Roboto',-apple-system,BlinkMacSystemFo
 .stat-card{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--sp-lg);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:transform var(--transition),border-color var(--transition),box-shadow var(--transition);transform-style:preserve-3d;perspective:1000px;}
 .stat-card:hover,.stat-card:active{transform:translateY(-2px);border-color:var(--emerald);box-shadow:var(--neon-glow);}
 .stat-icon{font-size:1.5rem;margin-bottom:var(--sp-xs);transform-style:preserve-3d;perspective:1000px;}
+/* Shared sizing for the Lucide-based tool icons replacing the old
+   hand-drawn, visually-inconsistent inline SVGs. Color comes from
+   .stat-icon's own `color` (below) via currentColor, so icons stay
+   theme-reactive without hardcoding a color on each path. */
+.icon-tool{width:48px;height:48px;display:block;}
 .stat-value{font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,var(--emerald),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .stat-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
 
