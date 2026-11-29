@@ -137,25 +137,23 @@ describe('Forest Capture E2E UI Tests', () => {
     await page.evaluate(() => document.querySelector('.settings-tab[data-tab="setLang"]').click());
     await page.waitForSelector('#settingLanguage', { timeout: 3000 });
 
-    // page.select() sets the value correctly but doesn't reliably dispatch
-    // a real 'change' event in every Chromium build this suite runs
-    // against (confirmed: the select's value updated, but main.js's
-    // 'change' listener never ran, anywhere, no error thrown) — so
-    // dispatch it explicitly, the same way the Clinometer test already
-    // does for its slider's 'input' event.
-    const selectLanguage = (lang) => page.evaluate((value) => {
-      const el = document.getElementById('settingLanguage');
-      el.value = value;
-      el.dispatchEvent(new Event('change', { bubbles: true }));
-    }, lang);
-
-    await selectLanguage('fr');
+    // Neither page.select() nor a synthetic dispatchEvent('change') reliably
+    // reaches main.js's listener in every Chromium build this suite runs
+    // against (confirmed by direct instrumentation: the select's value
+    // updated, but the listener never ran, anywhere, no error thrown).
+    // Driving it with real keyboard input instead — options are
+    // en(0)/es(1)/fr(2) in that order in index.html, so two ArrowDowns
+    // from the default 'en' lands on 'fr', and two ArrowUps goes back.
+    await page.focus('#settingLanguage');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
     await page.waitForFunction(
       () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
       { timeout: 12000 }
     );
 
-    await selectLanguage('en');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
     await page.waitForFunction(
       () => document.getElementById('btnSignOut').textContent.trim() === 'Log In',
       { timeout: 12000 }

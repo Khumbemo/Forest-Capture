@@ -369,7 +369,6 @@ async function updateBars() {
 }
 
 function setupEventListeners() {
-  console.log('[diag] setupEventListeners called');
   // Global Hardware Back Button (Popstate) Hook
   window.addEventListener('popstate', (e) => {
     if (e.state && e.state.screen) {
@@ -942,13 +941,10 @@ function setupEventListeners() {
     }
   }));
 
-  console.log('[diag] about to attach settings-field change listeners');
   ['settingsGPSContinuous', 'settingLanguage', 'settingUnitSystem', 'settingMapTileUrl', 'settingGBIFEnabled', 'settingItalicSpecies', 'settingAutoSave', 'settingExportGPS', 'settingCoordFormat', 'settingsTaxonomyPack', 'settingsGeminiApiKey'].forEach(id => {
     const el = $('#' + id);
-    console.log('[diag] settings field', id, 'found=', !!el);
     if (!el) return;
     el.addEventListener('change', async () => {
-      console.log('[diag] change handler fired for', id, 'value=', el.type === 'checkbox' ? el.checked : el.value);
       const s = await loadSettings();
       s[id] = el.type === 'checkbox' ? el.checked : el.value;
       await saveSettings(s);
@@ -958,15 +954,9 @@ function setupEventListeners() {
         import('./modules/map.js').then(m => m.setMapLayer(el.value));
       }
       if (id === 'settingLanguage') {
-        console.log('[diag] entering settingLanguage branch');
         setLanguage(el.value);
         walkDOMAndTranslate();
-        try {
-          updateAccountStatusLabel();
-          console.log('[diag] updateAccountStatusLabel ran OK');
-        } catch (e) {
-          console.log('[diag] updateAccountStatusLabel threw:', e && e.message, e && e.stack);
-        }
+        updateAccountStatusLabel();
       }
       if (id === 'settingUnitSystem') {
         import('./modules/ui.js').then(ui => ui.applyUnitSystem(el.value));
