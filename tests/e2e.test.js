@@ -147,10 +147,28 @@ describe('Forest Capture E2E UI Tests', () => {
     await page.focus('#settingLanguage');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
-    await page.waitForFunction(
-      () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
-      { timeout: 12000 }
-    );
+    try {
+      await page.waitForFunction(
+        () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
+        { timeout: 12000 }
+      );
+    } catch (e) {
+      const diag = await page.evaluate(() => {
+        const sel = document.getElementById('settingLanguage');
+        const pane = document.getElementById('setLang');
+        return {
+          activeElementId: document.activeElement && document.activeElement.id,
+          activeElementTag: document.activeElement && document.activeElement.tagName,
+          selectValue: sel && sel.value,
+          selectOffsetParentIsNull: sel ? (sel.offsetParent === null) : 'no-el',
+          paneDisplay: pane && getComputedStyle(pane).display,
+          paneHasHiddenClass: pane && pane.classList.contains('hidden'),
+          htmlLang: document.documentElement.lang,
+        };
+      });
+      console.log('[diag] keyboard-nav timeout, state was:', JSON.stringify(diag));
+      throw e;
+    }
 
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('ArrowUp');
