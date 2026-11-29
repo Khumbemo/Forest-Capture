@@ -945,11 +945,9 @@ function setupEventListeners() {
     const el = $('#' + id);
     if (!el) return;
     el.addEventListener('change', async () => {
-      const s = await loadSettings();
-      s[id] = el.type === 'checkbox' ? el.checked : el.value;
-      await saveSettings(s);
-      toast('Setting saved', false);
-
+      // Apply the user-visible effect immediately — these are local UI
+      // preferences and must never wait on a cloud round-trip (which can
+      // be slow, or simply unreachable) just to become visible.
       if (id === 'settingMapTileUrl') {
         import('./modules/map.js').then(m => m.setMapLayer(el.value));
       }
@@ -961,6 +959,12 @@ function setupEventListeners() {
       if (id === 'settingUnitSystem') {
         import('./modules/ui.js').then(ui => ui.applyUnitSystem(el.value));
       }
+
+      // Persist in the background.
+      const s = await loadSettings();
+      s[id] = el.type === 'checkbox' ? el.checked : el.value;
+      await saveSettings(s);
+      toast('Setting saved', false);
     });
   });
 

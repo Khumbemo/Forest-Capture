@@ -137,36 +137,16 @@ describe('Forest Capture E2E UI Tests', () => {
     await page.evaluate(() => document.querySelector('.settings-tab[data-tab="setLang"]').click());
     await page.waitForSelector('#settingLanguage', { timeout: 3000 });
 
-    // Neither page.select() nor a synthetic dispatchEvent('change') reliably
-    // reaches main.js's listener in every Chromium build this suite runs
-    // against (confirmed by direct instrumentation: the select's value
-    // updated, but the listener never ran, anywhere, no error thrown).
-    // Driving it with real keyboard input instead — options are
-    // en(0)/es(1)/fr(2) in that order in index.html, so two ArrowDowns
-    // from the default 'en' lands on 'fr', and two ArrowUps goes back.
-    // Confirmed by direct instrumentation: keyboard navigation genuinely
-    // does change the select's value (focus, visibility, and value were
-    // all verified correct), but the registered 'change' listener still
-    // never ran — some Chromium builds only fire 'change' on blur for a
-    // keyboard-driven, closed (not dropdown-open) <select>, rather than
-    // immediately on each arrow-key press. Force a blur so the event
-    // fires regardless of which behavior this build uses.
-    await page.focus('#settingLanguage');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
-    await page.evaluate(() => document.activeElement.blur());
+    await page.select('#settingLanguage', 'fr');
     await page.waitForFunction(
       () => document.getElementById('btnSignOut').textContent.trim() === 'Se Connecter',
-      { timeout: 12000 }
+      { timeout: 5000 }
     );
 
-    await page.focus('#settingLanguage');
-    await page.keyboard.press('ArrowUp');
-    await page.keyboard.press('ArrowUp');
-    await page.evaluate(() => document.activeElement.blur());
+    await page.select('#settingLanguage', 'en');
     await page.waitForFunction(
       () => document.getElementById('btnSignOut').textContent.trim() === 'Log In',
-      { timeout: 12000 }
+      { timeout: 5000 }
     );
 
     await page.evaluate(() => document.querySelector('#btnSettingsClose').click());
