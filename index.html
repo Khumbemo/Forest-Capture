@@ -307,20 +307,19 @@
         <div class="telemetry-grid">
           <div class="stat-card" role="button" tabindex="0" data-screen="screenExport">
             <div class="stat-icon">
-              <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M15 50 L15 85 L85 85 L85 50" stroke="var(--emerald)" stroke-width="4"/>
-                <polygon points="15,65 50,80 85,65 50,50" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-                <polyline points="35,35 50,15 65,35" stroke="var(--amber)" stroke-width="5"/>
-                <line x1="50" y1="15" x2="50" y2="65" stroke="var(--amber)" stroke-width="5"/>
+              <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" x2="12" y1="15" y2="3" />
               </svg>
             </div>
             <div class="stat-label">Export Data</div>
           </div>
           <div class="stat-card" role="button" tabindex="0" data-screen="screenEditData">
             <div class="stat-icon">
-              <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M60 20 L80 40 L40 80 L18 82 L20 60 Z" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-                <line x1="52" y1="28" x2="72" y2="48" stroke="var(--amber)" stroke-width="4"/>
+              <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+                <path d="m15 5 4 4" />
               </svg>
             </div>
             <div class="stat-label">Edit Data</div>
@@ -442,11 +441,10 @@
         <!-- NOTE: All tool cards use data-screen so main.js can use a single unified selector -->
         <div class="stat-card" role="button" tabindex="0" data-screen="screenMap">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <polygon points="25,20 50,10 75,20 75,80 50,90 25,80" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <polyline points="50,10 50,90" stroke="var(--emerald)" stroke-width="4" stroke-dasharray="4,4"/>
-              <path d="M50 45 C 50 45, 65 30, 65 20 C 65 10, 35 10, 35 20 C 35 30, 50 45, 50 45 Z" fill="var(--amber)" stroke="var(--amber)" stroke-width="2"/>
-              <circle cx="50" cy="20" r="4" fill="var(--bg-card)" />
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+              <path d="M15 5.764v15" />
+              <path d="M9 3.236v15" />
             </svg>
           </div>
           <div class="stat-label">Map &amp; GPS</div>
@@ -454,11 +452,8 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenQuadrat">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <polygon points="15,60 50,40 85,60 50,80" fill="rgba(16,185,129,0.1)" stroke="var(--emerald)" stroke-width="4"/>
-              <polygon points="15,50 50,30 85,50 50,70" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <polygon points="15,40 50,20 85,40 50,60" fill="rgba(16,185,129,0.2)" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M45 45 Q 60 30 70 30 Q 60 45 45 45 Z" fill="var(--amber)" stroke="var(--amber)" stroke-width="2"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="3" rx="2" />
             </svg>
           </div>
           <div class="stat-label">Quadrat</div>
@@ -466,15 +461,12 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenTransect">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M20,80 C 10,80 10,60 20,60 L80,60 C 90,60 90,80 80,80 Z" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <circle cx="25" cy="70" r="5" fill="var(--amber)"/>
-              <circle cx="75" cy="70" r="5" fill="var(--emerald)"/>
-              <path d="M25,60 L25,30" stroke="var(--emerald)" stroke-width="4" stroke-dasharray="6,4"/>
-              <path d="M20,30 L80,30" stroke="var(--amber)" stroke-width="6"/>
-              <line x1="30" y1="30" x2="30" y2="20" stroke="var(--emerald)" stroke-width="3"/>
-              <line x1="50" y1="30" x2="50" y2="15" stroke="var(--emerald)" stroke-width="3"/>
-              <line x1="70" y1="30" x2="70" y2="20" stroke="var(--emerald)" stroke-width="3"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" />
+              <path d="m14.5 12.5 2-2" />
+              <path d="m11.5 9.5 2-2" />
+              <path d="m8.5 6.5 2-2" />
+              <path d="m17.5 15.5 2-2" />
             </svg>
           </div>
           <div class="stat-label">Transect</div>
@@ -482,11 +474,13 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenEnvironment">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <circle cx="70" cy="35" r="16" fill="rgba(245,158,11,0.2)" stroke="var(--amber)" stroke-width="4"/>
-              <path d="M70 10 L70 15 M70 55 L70 60 M95 35 L90 35 M45 35 L50 35 M88 17 L84 21 M52 49 L56 45 M88 53 L84 49 M52 21 L56 25" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>
-              <path d="M30 45 A 15 15 0 0 1 50 30 A 20 20 0 0 1 80 40 A 15 15 0 0 1 75 70 L25 70 A 15 15 0 0 1 30 45 Z" fill="rgba(16,185,129,0.9)" stroke="var(--emerald)" stroke-width="4"/>
-              <polyline points="45,75 35,90 45,90 35,105" stroke="var(--amber)" stroke-width="4"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="M20 12h2" />
+              <path d="m19.07 4.93-1.41 1.41" />
+              <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128" />
+              <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z" />
             </svg>
           </div>
           <div class="stat-label">Environment</div>
@@ -494,10 +488,8 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenDisturbCBI">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M50 10 C 20 40 15 70 50 90 C 85 70 80 40 50 10 Z" fill="rgba(239,68,68,0.2)" stroke="var(--red)" stroke-width="4"/>
-              <path d="M50 40 C 35 60 35 80 50 85 C 65 80 65 60 50 40 Z" fill="rgba(245,158,11,0.6)" stroke="var(--amber)" stroke-width="3"/>
-              <path d="M50 60 C 45 70 45 80 50 80 C 55 80 55 70 50 60 Z" fill="var(--bg-input)" stroke="none"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
             </svg>
           </div>
           <div class="stat-label">Disturb &amp; CBI</div>
@@ -505,12 +497,9 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenPhotos">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <rect x="15" y="30" width="70" height="55" rx="8" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M30 30 L35 15 L65 15 L70 30 Z" fill="rgba(16,185,129,0.3)" stroke="var(--emerald)" stroke-width="4"/>
-              <circle cx="50" cy="55" r="20" fill="var(--bg-card)" stroke="var(--emerald)" stroke-width="4"/>
-              <circle cx="50" cy="55" r="10" fill="rgba(245,158,11,0.3)" stroke="var(--amber)" stroke-width="2"/>
-              <circle cx="75" cy="40" r="4" fill="var(--red)"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+              <circle cx="12" cy="13" r="3" />
             </svg>
           </div>
           <div class="stat-label">Media</div>
@@ -518,15 +507,11 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenAnalytics">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <polyline points="10,10 10,90 90,90" stroke="var(--emerald)" stroke-width="4"/>
-              <rect x="20" y="60" width="15" height="30" fill="rgba(16,185,129,0.3)" stroke="var(--emerald)" stroke-width="3"/>
-              <rect x="45" y="40" width="15" height="50" fill="rgba(16,185,129,0.6)" stroke="var(--emerald)" stroke-width="3"/>
-              <rect x="70" y="20" width="15" height="70" fill="var(--emerald)" stroke="var(--emerald)" stroke-width="3"/>
-              <polyline points="27,50 52,30 77,10" stroke="var(--amber)" stroke-width="4" stroke-dasharray="4,4"/>
-              <circle cx="27" cy="50" r="4" fill="var(--amber)"/>
-              <circle cx="52" cy="30" r="4" fill="var(--amber)"/>
-              <circle cx="77" cy="10" r="4" fill="var(--amber)"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+              <path d="M18 17V9" />
+              <path d="M13 17V5" />
+              <path d="M8 17v-3" />
             </svg>
           </div>
           <div class="stat-label">Analytics</div>
@@ -534,15 +519,17 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenCalculation">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <rect x="20" y="10" width="60" height="80" rx="8" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <rect x="30" y="20" width="40" height="20" rx="4" fill="var(--bg-card)" stroke="var(--emerald)" stroke-width="3"/>
-              <circle cx="35" cy="55" r="4" fill="var(--amber)"/>
-              <circle cx="50" cy="55" r="4" fill="var(--emerald)"/>
-              <circle cx="65" cy="55" r="4" fill="var(--emerald)"/>
-              <circle cx="35" cy="70" r="4" fill="var(--emerald)"/>
-              <circle cx="50" cy="70" r="4" fill="var(--amber)"/>
-              <circle cx="65" cy="70" r="4" fill="var(--emerald)"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="16" height="20" x="4" y="2" rx="2" />
+              <line x1="8" x2="16" y1="6" y2="6" />
+              <line x1="16" x2="16" y1="14" y2="18" />
+              <path d="M16 10h.01" />
+              <path d="M12 10h.01" />
+              <path d="M8 10h.01" />
+              <path d="M12 14h.01" />
+              <path d="M8 14h.01" />
+              <path d="M12 18h.01" />
+              <path d="M8 18h.01" />
             </svg>
           </div>
           <div class="stat-label">Calculation</div>
@@ -550,10 +537,9 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenHerbarium">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M20 90 C 20 90, 10 50, 50 10 C 90 50, 80 90, 20 90 Z" fill="rgba(16,185,129,0.2)" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M20 90 C 40 70, 45 40, 50 10" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M35 75 L50 65 M38 55 L48 48 M55 50 L65 40 M55 30 L70 20 M42 35 L48 25" stroke="var(--emerald)" stroke-width="3"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
             </svg>
           </div>
           <div class="stat-label">E-Herbarium</div>
@@ -561,11 +547,11 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenGermplasm">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M20 80 Q 50 50 80 80" fill="rgba(245,158,11,0.2)" stroke="var(--amber)" stroke-width="4"/>
-              <circle cx="50" cy="50" r="10" fill="var(--amber)" stroke="var(--amber)" stroke-width="2"/>
-              <path d="M50 50 C 30 50, 30 20, 50 20" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M50 20 C 70 20, 70 50, 50 50" fill="rgba(16,185,129,0.4)" stroke="var(--emerald)" stroke-width="4"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10" />
+              <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+              <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+              <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
             </svg>
           </div>
           <div class="stat-label">Germplasm</div>
@@ -573,15 +559,18 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenInvasive">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path d="M50 85 V45" stroke="var(--red)" stroke-width="4"/>
-              <path d="M50 60 C 30 60, 20 40, 30 25" stroke="var(--red)" stroke-width="3" fill="none"/>
-              <path d="M50 55 C 70 55, 80 35, 70 20" stroke="var(--red)" stroke-width="3" fill="none"/>
-              <path d="M50 45 C 35 45, 28 30, 35 18" stroke="var(--red)" stroke-width="3" fill="none"/>
-              <circle cx="30" cy="25" r="5" fill="rgba(239,68,68,0.35)" stroke="var(--red)" stroke-width="2"/>
-              <circle cx="70" cy="20" r="5" fill="rgba(239,68,68,0.35)" stroke="var(--red)" stroke-width="2"/>
-              <circle cx="35" cy="18" r="5" fill="rgba(239,68,68,0.35)" stroke="var(--red)" stroke-width="2"/>
-              <path d="M15 90 H85" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 2 1.88 1.88" />
+              <path d="M14.12 3.88 16 2" />
+              <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
+              <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
+              <path d="M12 20v-9" />
+              <path d="M6.53 9C4.6 8.8 3 7.1 3 5" />
+              <path d="M6 13H2" />
+              <path d="M3 21c0-2.1 1.7-3.9 3.8-4" />
+              <path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" />
+              <path d="M22 13h-4" />
+              <path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" />
             </svg>
           </div>
           <div class="stat-label">Invasive Species</div>
@@ -589,12 +578,8 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenPrism">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <polygon points="50,15 15,85 85,85" fill="rgba(16,185,129,0.15)" stroke="var(--emerald)" stroke-width="4"/>
-              <line x1="50" y1="15" x2="50" y2="85" stroke="var(--emerald)" stroke-width="4"/>
-              <path d="M5 60 L35 50" stroke="var(--amber)" stroke-width="4"/>
-              <path d="M65 50 L95 40" stroke="var(--amber)" stroke-width="4" stroke-dasharray="6,4"/>
-              <circle cx="50" cy="50" r="8" fill="rgba(245,158,11,0.5)" stroke="var(--amber)" stroke-width="2"/>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
             </svg>
           </div>
           <div class="stat-label">Prism Sweep</div>
@@ -602,14 +587,9 @@
 
         <div class="stat-card" role="button" tabindex="0" data-screen="screenClinometer">
           <div class="stat-icon">
-            <svg viewBox="0 0 100 100" width="48" height="48" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <circle cx="50" cy="50" r="35" fill="rgba(16,185,129,0.1)" stroke="var(--emerald)" stroke-width="4"/>
-              <line x1="50" y1="15" x2="50" y2="85" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="4,4"/>
-              <line x1="15" y1="50" x2="85" y2="50" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="4,4"/>
-              <line x1="50" y1="50" x2="80" y2="25" stroke="var(--amber)" stroke-width="4"/>
-              <circle cx="50" cy="50" r="6" fill="var(--amber)" stroke="var(--amber)" stroke-width="2"/>
-              <path d="M62 50 A 12 12 0 0 0 65 38" stroke="var(--amber)" stroke-width="3" fill="none"/>
-              <text x="70" y="42" fill="var(--amber)" font-size="12" font-weight="bold">α</text>
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 14 4-4" />
+              <path d="M3.34 19a10 10 0 1 1 17.32 0" />
             </svg>
           </div>
           <div class="stat-label">Clinometer</div>
