@@ -340,6 +340,7 @@
             <option value="herbarium">Herbarium</option>
             <option value="germplasm">Germplasm</option>
             <option value="invasive">Invasive Species</option>
+            <option value="light">Light Readings</option>
           </select>
         </div>
       </div>
@@ -367,6 +368,7 @@
               <option value="herbarium">Herbarium</option>
               <option value="germplasm">Germplasm</option>
               <option value="invasive">Invasive Species</option>
+              <option value="light">Light Readings</option>
             </select>
           </div>
         </div>
@@ -593,6 +595,23 @@
             </svg>
           </div>
           <div class="stat-label">Clinometer</div>
+        </div>
+
+        <div class="stat-card" role="button" tabindex="0" data-screen="screenLight">
+          <div class="stat-icon">
+            <svg class="icon-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </div>
+          <div class="stat-label">Light Availability</div>
         </div>
       </div>
     </section>
@@ -1964,6 +1983,85 @@
             <tbody id="invTableBody">
               <tr>
                 <td colspan="5" class="table-empty">No invasive species logged</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNDERSTORY LIGHT AVAILABILITY ===== -->
+    <section class="screen" id="screenLight">
+      <div class="screen-header">
+        <h2>Light Availability</h2>
+      </div>
+      <div class="active-survey-bar"><span class="active-label">Active:</span><span class="active-name"
+          id="lightSurveyName">No survey</span></div>
+
+      <div class="form-card">
+        <h3 class="card-title">Reading Details</h3>
+        <p class="card-desc">Take both lux readings at the same moment — the ratio between them is what cancels
+          out changing cloud cover, not the absolute values.</p>
+        <div class="form-row">
+          <div class="form-group"><label for="lightDate">Date</label><input type="date" id="lightDate" /></div>
+          <div class="form-group"><label for="lightTime">Time</label><input type="time" id="lightTime" /></div>
+        </div>
+        <div class="form-group"><label for="lightObserver">Observer</label><input type="text" id="lightObserver"
+            placeholder="Recorded by" /></div>
+        <div class="form-group"><label for="lightGPS">GPS Coordinates & Altitude</label>
+          <div class="flex-gap-xs">
+            <input type="text" id="lightGPS" placeholder="Lat, Long (Alt)" class="flex-1" />
+            <button class="btn btn-accent btn-sm" id="btnLightGPS" aria-label="Fill GPS coordinates">⊕</button>
+          </div>
+        </div>
+        <div class="form-group"><label for="lightSkyCondition">Sky Condition</label><select id="lightSkyCondition">
+            <option value="">—</option>
+            <option value="Overcast">Overcast (recommended)</option>
+            <option value="Partly cloudy">Partly cloudy</option>
+            <option value="Clear/direct sun">Clear / direct sun</option>
+          </select></div>
+      </div>
+
+      <div class="form-card">
+        <h3 class="card-title">Lux Readings</h3>
+        <div class="form-row">
+          <div class="form-group"><label for="lightUnderCanopyLux">Under-Canopy Lux</label><input type="number"
+              id="lightUnderCanopyLux" min="0" step="any" placeholder="e.g., 850" /></div>
+          <div class="form-group"><label for="lightOpenReferenceLux">Open Reference Lux</label><input type="number"
+              id="lightOpenReferenceLux" min="0" step="any" placeholder="e.g., 42000" /></div>
+        </div>
+        <div class="stat-card" style="width:100%;">
+          <div class="stat-label">% Light</div>
+          <div class="stat-value" id="lightPercentResult">—</div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3 class="card-title">Notes</h3>
+        <div class="form-group"><label for="lightNotes">Notes / Remarks</label><textarea id="lightNotes" rows="2"
+            placeholder="Canopy gap size, instrument used, anything affecting the reading..."></textarea></div>
+      </div>
+
+      <div class="flex-gap-wrap mt-md">
+        <button class="btn btn-primary btn-block" id="btnSaveLight">Save to Survey</button>
+      </div>
+
+      <div class="form-card mt-lg">
+        <h3 class="card-title">Logged Light Readings</h3>
+        <div class="table-scroll">
+          <table class="quadrat-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Under-Canopy</th>
+                <th>Open Ref.</th>
+                <th>% Light</th>
+                <th>⌀</th>
+              </tr>
+            </thead>
+            <tbody id="lightTableBody">
+              <tr>
+                <td colspan="5" class="table-empty">No light readings logged</td>
               </tr>
             </tbody>
           </table>

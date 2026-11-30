@@ -21,6 +21,7 @@ import { initCompareScreen, init as initCompare } from './modules/analytics-comp
 import { initHerbarium, init as initHerbariumListeners } from './modules/herbarium.js';
 import { initInvasive, init as initInvasiveListeners } from './modules/invasive.js';
 import { init as initGermplasm, onScreenEnter as germplasmEnter } from './modules/germplasm.js';
+import { initLight, init as initLightListeners } from './modules/light.js';
 import { addPrismTally, refreshPrismTable, init as initPrism } from './modules/prism.js';
 import { initBackgrounds } from './modules/backgrounds.js';
 import { init as initClinometer, onScreenEnter as clinometerEnter, onScreenLeave as clinometerLeave } from './modules/clinometer.js';
@@ -345,6 +346,7 @@ const screenCallbacks = {
   },
   screenHerbarium: () => { initHerbarium(); stopCompass(); },
   screenInvasive: () => { initInvasive(); stopCompass(); },
+  screenLight: () => { initLight(); stopCompass(); },
   screenGermplasm: () => { germplasmEnter(); stopCompass(); },
   screenPrism: () => { refreshPrismTable(); stopCompass(); },
   screenClinometer: () => { clinometerEnter(); stopCompass(); },
@@ -358,7 +360,7 @@ async function updateBars() {
   try {
     const s = await Store.getActive();
     const n = s ? s.name : 'No survey';
-    ['mapSurveyName', 'quadratSurveyName', 'envSurveyName', 'distSurveyName', 'photoSurveyName', 'exportSurveyName', 'analyticsSurveyName', 'transectSurveyName', 'herbSurveyName', 'germSurveyName', 'prismSurveyName', 'clinoSurveyName', 'chatSurveyName', 'invSurveyName'].forEach(id => {
+    ['mapSurveyName', 'quadratSurveyName', 'envSurveyName', 'distSurveyName', 'photoSurveyName', 'exportSurveyName', 'analyticsSurveyName', 'transectSurveyName', 'herbSurveyName', 'germSurveyName', 'prismSurveyName', 'clinoSurveyName', 'chatSurveyName', 'invSurveyName', 'lightSurveyName'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.textContent = n;
     });
@@ -768,6 +770,9 @@ function setupEventListeners() {
 
   // Invasive Species
   initInvasiveListeners();
+
+  // Light Availability
+  initLightListeners();
 
   // Notes
   initNotes();

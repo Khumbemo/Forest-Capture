@@ -22,7 +22,8 @@ const TYPE_META = {
   notes:       { icon: 'N', label: 'Note' },
   herbarium:   { icon: 'H', label: 'Herbarium Voucher' },
   germplasm:   { icon: 'G', label: 'Germplasm Record' },
-  invasive:    { icon: 'I', label: 'Invasive Species Record' }
+  invasive:    { icon: 'I', label: 'Invasive Species Record' },
+  light:       { icon: 'L', label: 'Light Reading' }
 };
 
 // Keys shown read-only (identity/derived fields) rather than as inputs —
@@ -79,6 +80,9 @@ async function _loadRecords() {
     });
     (sv.invasiveSpecies || []).forEach((inv, i) => {
       out.push({ type: 'invasive', surveyId: sv.id, index: i, label: `Invasive: ${inv.speciesScientific || 'Unknown species'}`, detail: inv.coverClass || 'No cover class', survey: svName, sortDate: svDate });
+    });
+    (sv.lightReadings || []).forEach((lr, i) => {
+      out.push({ type: 'light', surveyId: sv.id, index: i, label: `Light: ${lr.date || 'Undated'}`, detail: lr.percentLight != null ? `${lr.percentLight}% light` : 'No result', survey: svName, sortDate: svDate });
     });
   });
 
@@ -139,6 +143,7 @@ function _getTarget(survey, ref) {
     case 'herbarium': return survey.herbariums?.[ref.index];
     case 'germplasm': return survey.germplasm?.[ref.index];
     case 'invasive': return survey.invasiveSpecies?.[ref.index];
+    case 'light': return survey.lightReadings?.[ref.index];
     default: return null;
   }
 }
@@ -235,6 +240,7 @@ export async function deleteEditRecord() {
     case 'herbarium': survey.herbariums.splice(index, 1); break;
     case 'germplasm': survey.germplasm.splice(index, 1); break;
     case 'invasive': survey.invasiveSpecies.splice(index, 1); break;
+    case 'light': survey.lightReadings.splice(index, 1); break;
     case 'survey':
       toast(t('Delete the whole survey from the Tools screen instead'), true);
       return;

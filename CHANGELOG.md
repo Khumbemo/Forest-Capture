@@ -10,6 +10,32 @@ changelog kept live during that work.
 ## [Unreleased]
 
 ### Added
+- **Light Availability**, a new survey tool alongside Quadrat/Transect/
+  Herbarium/Invasive Species: records a paired lux reading — an
+  under-canopy reading and an open-sky reference reading taken at the
+  same moment — plus GPS, date/time, observer, and sky condition, and
+  derives **%Light** (under-canopy ÷ open-reference × 100) live as both
+  fields are filled in. Readings are entered manually (matching how the
+  Herbarium and Germplasm tools already handle manual measurements)
+  rather than read from the browser's `AmbientLightSensor` API, which
+  has inconsistent support across browsers and none on iOS, and doesn't
+  match how foresters actually take this reading in the field with a
+  dedicated lux meter. The paired-reading method itself is standard
+  practice: a single absolute lux reading is meaningless on a day with
+  shifting cloud cover, but the ratio between two simultaneous readings
+  cancels that variation out. Fully wired into the rest of the app: a
+  Toolbar entry, the Data and Edit Data screens' generic record list/
+  editor/delete flow, the HTML survey report, and its own XLSX export
+  sheet (`Light_Readings`). Translated across all 9 supported
+  languages; also added dictionary entries for "Observer", "GPS
+  Coordinates & Altitude", "Save to Survey", "Update Record", and
+  "Notes / Remarks" — labels shared with other tools that turned out to
+  have never been translated at all. Covered by `tests/light-calc.test.js`
+  (the %Light formula's edge cases: 0%, exactly 100%, above 100% for a
+  sunfleck, and divide-by-zero/invalid-input guards) and
+  `tests/light.test.js` (a Puppeteer E2E spec mirroring
+  `invasive.test.js`'s navigation/validation/save/edit/Edit-Data-screen
+  coverage). (#35)
 - Automated test coverage for code that previously had none, run on
   every PR as part of the existing (but previously under-used) test
   infrastructure — `npm run test:unit` (jsdom) and `npm run test:e2e`
