@@ -152,6 +152,12 @@ export async function refreshDataRecords() {
         _allDataRecords.push({ type: 'invasive', icon: 'I', label: `Invasive Species: ${inv.speciesScientific || 'Unknown Species'}`, detail: `${inv.coverClass || 'No cover class'} · ${inv.controlStatus || 'No control status'}`, survey: svName, date: inv.date || svDate, sortDate: inv.date || svDate || '0000-00-00', surveyId: sv.id, isTampered: sv.isTampered });
       });
     }
+    // Light readings
+    if (sv.lightReadings && sv.lightReadings.length) {
+      sv.lightReadings.forEach((lr) => {
+        _allDataRecords.push({ type: 'light', icon: 'L', label: `Light Reading: ${lr.date || 'Undated'}`, detail: `${lr.percentLight != null ? lr.percentLight + '% light' : 'No result'} · ${lr.skyCondition || 'No sky condition'}`, survey: svName, date: lr.date || svDate, sortDate: lr.date || svDate || '0000-00-00', surveyId: sv.id, isTampered: sv.isTampered });
+      });
+    }
   });
 
   if (filterType !== 'all') _allDataRecords = _allDataRecords.filter(r => r.type === filterType);
@@ -229,7 +235,8 @@ function _renderPagedRecords(isReset = false) {
         else if (r.type === 'herbarium') tgt = 'screenHerbarium';
         else if (r.type === 'germplasm') tgt = 'screenGermplasm';
         else if (r.type === 'invasive') tgt = 'screenInvasive';
-        
+        else if (r.type === 'light') tgt = 'screenLight';
+
         if (tgt && typeof switchScreen === 'function') switchScreen(tgt, window._fcScreenCallbacks || {});
       });
       groupDiv.appendChild(card);

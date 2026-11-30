@@ -83,6 +83,15 @@ export async function exportSurveyCSV() {
       window.XLSX.utils.book_append_sheet(wb, wsInvasive, "Invasive_Species");
     }
 
+    if (s.lightReadings && s.lightReadings.length) {
+      const lRows = [['Survey', 'Date', 'Time', 'Observer', 'GPS', 'SkyCondition', 'UnderCanopyLux', 'OpenReferenceLux', 'PercentLight', 'Notes']];
+      s.lightReadings.forEach(lr => {
+        lRows.push([s.name, lr.date || '', lr.time || '', lr.observer || '', lr.gps || '', lr.skyCondition || '', lr.underCanopyLux ?? '', lr.openReferenceLux ?? '', lr.percentLight ?? '', lr.notes || '']);
+      });
+      const wsLight = window.XLSX.utils.aoa_to_sheet(lRows);
+      window.XLSX.utils.book_append_sheet(wb, wsLight, "Light_Readings");
+    }
+
     const wbout = window.XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     await dl(wbout, s.name.replace(/\W/g, '_') + '_survey.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
     toast(t('Exporting Excel (XLSX)...'));
@@ -318,6 +327,14 @@ export async function generateReport() {
     html += `<h2>Invasive Species</h2><table><tr><th>Scientific Name</th><th>Common Name</th><th>Cover Class</th><th>Growth Stage</th><th>Spread Risk</th><th>Control Status</th><th>Date</th></tr>`;
     s.invasiveSpecies.forEach(inv => {
       html += `<tr><td class="species">${esc(inv.speciesScientific||'—')}</td><td>${esc(inv.speciesCommon||'—')}</td><td>${esc(inv.coverClass||'—')}</td><td>${esc(inv.growthStage||'—')}</td><td>${esc(inv.spreadRisk||'—')}</td><td>${esc(inv.controlStatus||'—')}</td><td>${esc(inv.date||'—')}</td></tr>`;
+    });
+    html += `</table>`;
+  }
+
+  if (s.lightReadings && s.lightReadings.length) {
+    html += `<h2>Light Availability</h2><table><tr><th>Date</th><th>Time</th><th>Sky Condition</th><th>Under-Canopy Lux</th><th>Open Reference Lux</th><th>% Light</th></tr>`;
+    s.lightReadings.forEach(lr => {
+      html += `<tr><td>${esc(lr.date||'—')}</td><td>${esc(lr.time||'—')}</td><td>${esc(lr.skyCondition||'—')}</td><td>${esc(lr.underCanopyLux ?? '—')}</td><td>${esc(lr.openReferenceLux ?? '—')}</td><td>${lr.percentLight != null ? esc(lr.percentLight) + '%' : '—'}</td></tr>`;
     });
     html += `</table>`;
   }
