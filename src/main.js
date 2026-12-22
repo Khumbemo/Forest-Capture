@@ -2,7 +2,7 @@
 
 import { t, setLanguage, walkDOMAndTranslate } from './modules/i18n.js';
 import { $, $$, toast, switchScreen, dismissSplash, showLogin, hideLogin, updateClock, updateOnlineDot, updateConnectivityBanner, fcConfirm, fcPrompt } from './modules/ui.js';
-import { Store, loadSettings, saveSettings, getTheme, setTheme, getBrightness, setBrightness, resetUserRef, migrateFromLocalStorage, migrateInlineMedia, clearUserCache } from './modules/storage.js';
+import { Store, loadSettings, saveSettings, getTheme, setTheme, getBrightness, setBrightness, resetUserRef, migrateFromLocalStorage, migrateInlineMedia, clearUserCache, recordUserProfile } from './modules/storage.js';
 import { startGPS, fmtCoords, curPos } from './modules/gps.js';
 import { fetchWeather } from './modules/weather.js';
 import { refreshDataRecords, createNewSurvey, populateSurveySelector } from './modules/survey.js';
@@ -580,6 +580,7 @@ function setupEventListeners() {
       const user = await EmailLogin(email, pwd);
       _authAttempts = 0; // Reset on success
       localStorage.setItem('fc_user', JSON.stringify({ uid: user.uid, email: user.email, time: Date.now() }));
+      recordUserProfile(user);
       hideLogin();
       toast(`Welcome back, ${user.email}`);
       setTimeout(() => location.reload(), 1500);
@@ -608,6 +609,7 @@ function setupEventListeners() {
       const user = await EmailSignup(email, pwd);
       _authAttempts = 0; // Reset on success
       localStorage.setItem('fc_user', JSON.stringify({ uid: user.uid, email: user.email, time: Date.now() }));
+      recordUserProfile(user);
       hideLogin();
       toast(`Account created! Welcome, ${user.email}`);
       setTimeout(() => location.reload(), 1500);
@@ -833,6 +835,8 @@ function setupEventListeners() {
   const storedUser = JSON.parse(localStorage.getItem('fc_user') || 'null');
   const accountSection = document.getElementById('settingsAccountSection');
   const userEmailEl = document.getElementById('settingsUserEmail');
+  const uidRow = document.getElementById('settingsUidRow');
+  const userUidEl = document.getElementById('settingsUserUid');
   const btnDeleteAccount = $('#btnDeleteAccount');
   if (btnDeleteAccount) {
     btnDeleteAccount.addEventListener('click', async () => {
@@ -863,8 +867,11 @@ function setupEventListeners() {
     if (storedUser && storedUser.email) {
       if (userEmailEl) userEmailEl.textContent = storedUser.email;
       if (btnSignOut) btnSignOut.textContent = t('Sign Out');
+      if (uidRow) uidRow.style.display = '';
+      if (userUidEl) userUidEl.textContent = storedUser.uid;
     } else {
       if (userEmailEl) userEmailEl.textContent = t('Offline Mode');
+      if (uidRow) uidRow.style.display = 'none';
       if (btnSignOut) {
         btnSignOut.textContent = t('Log In');
         btnSignOut.classList.remove('btn-ghost');
@@ -875,6 +882,16 @@ function setupEventListeners() {
     }
   };
   updateAccountStatusLabel();
+
+  $('#btnCopyUid')?.addEventListener('click', async () => {
+    if (!storedUser || !storedUser.uid) return;
+    try {
+      await navigator.clipboard.writeText(storedUser.uid);
+      toast(t('Copied to clipboard'));
+    } catch {
+      toast(t('Could not copy — select and copy manually'), true);
+    }
+  });
 
   $('#btnSignOut')?.addEventListener('click', async () => {
     if (storedUser && storedUser.email) {
