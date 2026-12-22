@@ -407,6 +407,28 @@ async function getUserRef() {
     return cachedUserRef;
 }
 
+// Writes a small profile doc at /users/{uid} itself — distinct from its
+// surveys/settings/waypoints subcollections, which can exist even when the
+// parent document never has. Without this, a Firestore collection query
+// against `users` returns nothing for any account that predates this call,
+// since Firestore only lists documents that actually exist, not inferred
+// parents of a subcollection. Called right after login/signup so an account
+// becomes visible to a `users` listing (e.g. for admin use) from its first
+// sign-in onward. Best-effort: never throws, matches every other write in
+// this file that has to tolerate being offline.
+export async function recordUserProfile(user) {
+  if (!user || !user.uid) return;
+  try {
+    await getUserRef(); // ensures collection/doc/setDoc/db bindings are populated
+    await setDoc(doc(db, 'users', user.uid), {
+      email: user.email || null,
+      lastLoginAt: Date.now()
+    }, { merge: true });
+  } catch (e) {
+    console.warn('recordUserProfile: Firestore write failed (offline?)', e.message);
+  }
+}
+
 async function withTimeout(promise, timeoutMs, defaultVal = null) {
   let timedOut = false;
   return new Promise((resolve, reject) => {
